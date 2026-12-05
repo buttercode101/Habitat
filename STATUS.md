@@ -91,5 +91,5 @@ No fake functionality, metrics, verification, security claims, or undocumented a
 - Merged the reviewed Next.js patch update from 16.4.5 to 16.4.6 in commit `0f87b8c3e9b2e0c22118ea450d6133cfdd6ea8ec` (PR #24).
 - The PR's Python test and web-build workflows passed, and its Vercel preview reached READY.
 - The post-merge Vercel production deployment was rate-limited by the account's daily deployment cap. Do not assume the production site is running the updated dependency until a later deployment is verified.
-- The separate `@types/node` 24→26 update (PR #25) remains open and became non-mergeable after the base branch advanced; it was not merged.
+- The separate `@types/node` 24→26 development-dependency update was merged as PR #25 (`e8d833e`). Its Python and web CI workflows passed on the merge commit.
 - AgentScope's vendored Habitat runtime remains at `b823836d826a73f1edcea3ff0c5b7ba7399a6219`. The inspected Habitat changes through `241b9d0b842171367026e871c91cb214f28f1934` did not modify vendored runtime source, so no runtime vendor sync is required by this update.
