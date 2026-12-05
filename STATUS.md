@@ -2,7 +2,7 @@
 
 > Canonical restart point. Read this before making a material change.
 
-**Last reconciled:** 2026-11-27 (production commit `c2e6fe1`, branch `main`)  
+**Last reconciled:** 2026-12-05 (production commit `241b9d0b842171367026e871c91cb214f28f1934`; current source branch `main` is newer)  
 **Repository:** `buttercode101/Habitat`  
 **Default branch:** `main`  
 **Package version:** `1.3.0`  
@@ -15,7 +15,7 @@
 
 ### Current production and user workflows
 
-- Production: `https://habitat-za.vercel.app`, Vercel deployment `dpl_24UfEvhbZpF5DdgYt7GHTWgSqHJQ`, source commit `c2e6fe1` — **READY**.
+- Production: `https://habitat-za.vercel.app`, Vercel deployment `dpl_Gip93uMahAsLJdZhApT5VETgETrf`, source commit `241b9d0b842171367026e871c91cb214f28f1934` — **READY**. This is behind current `main`; the newer dependency merges have not reached production.
 - The homepage now contains a no-account local quickstart: clone/install → initialize → record explicitly labelled sample data → generate portable proof → verify with the standalone verifier.
 - The dashboard and claim inspector expose an in-place verification action for backend-backed claims. The UI reports the verifier's actual verdict, ledger response and digest; it does not infer success when no verdict is returned.
 - When the hosted backend is unavailable, the dashboard explicitly switches to demo mode and identifies the checked-in proof as sample data. The hosted deployment is still a presentation/demo surface, not a hosted evidence service.
@@ -92,6 +92,6 @@ No fake functionality, metrics, verification, security claims, or undocumented a
 - The PR's Python test and web-build workflows passed, and its Vercel preview reached READY.
 - The post-merge Vercel production deployment was rate-limited by the account's daily deployment cap. Do not assume the production site is running the updated dependency until a later deployment is verified.
 - The separate `@types/node` 24→26 development-dependency update was merged as PR #25 (`e8d833e`). Its Python and web CI workflows passed on the merge commit.
-- A React/React DOM 19.3.1 pair update is under review in PR #14. The initial one-sided Dependabot update failed npm peer resolution; the branch now updates both packages together and all Python/web CI checks pass. Vercel preview remains rate-limited, so the PR is intentionally unmerged.
+- A React/React DOM 19.3.1 pair update is under review in PR #14. The initial one-sided Dependabot update failed npm peer resolution; the branch now updates both packages together and all Python/web CI checks pass. A preview deployment for the exact PR head does not exist. An explicit Vercel deployment attempt returned HTTP 402 (`api-deployments-free-per-day`, retry after 24 hours); the PR remains unmerged and production remains on commit `241b9d0`.
 - Closed stale Dependabot PRs #10 and #11: the existing `cryptography` and `setuptools` lower-bound ranges already admit the newer compatible releases, so those metadata-only bumps were redundant.
 - AgentScope's vendored Habitat runtime remains at `b823836d826a73f1edcea3ff0c5b7ba7399a6219`. The inspected Habitat changes through `241b9d0b842171367026e871c91cb214f28f1934` did not modify vendored runtime source, so no runtime vendor sync is required by this update.
